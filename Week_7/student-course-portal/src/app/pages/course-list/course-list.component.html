@@ -1,0 +1,40 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <h2>Course List</h2>
+      <p>Browse the latest available courses and plan your semester with confidence.</p>
+    </div>
+    <div class="selection-box">Selected Course ID: {{ selectedCourseId ?? 'None' }}</div>
+  </div>
+
+  <p class="message" *ngIf="enrollmentMessage">{{ enrollmentMessage }}</p>
+
+  <div class="search-panel">
+    <input type="text" [(ngModel)]="searchTerm" (ngModelChange)="onSearchChange()" placeholder="Search courses" />
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+
+  <div *ngIf="isLoading">Loading courses...</div>
+
+  <div *ngIf="!isLoading && courses.length > 0; else noCourses" class="course-grid">
+    <app-course-card
+      *ngFor="let course of courses; trackBy: trackByCourseId"
+      [course]="course"
+      [isEnrolled]="enrollmentService.isEnrolled(course.id)"
+      (enrollRequested)="onEnroll($event)">
+    </app-course-card>
+  </div>
+
+  <ng-template #noCourses>
+    <p *ngIf="!isLoading && !errorMessage">No courses available.</p>
+  </ng-template>
+
+  <section *ngIf="selectedCourseId !== null" class="students-panel">
+    <h3>Enrolled Students for Course {{ selectedCourseId }}</h3>
+    <p *ngIf="selectedCourseStudents.length === 0">No students enrolled for this course.</p>
+    <ul *ngIf="selectedCourseStudents.length > 0">
+      <li *ngFor="let student of selectedCourseStudents">{{ student.name }} ({{ student.email }})</li>
+    </ul>
+  </section>
+</section>

@@ -1,0 +1,28 @@
+<article
+  class="course-card"
+  [ngClass]="cardClasses"
+  [ngStyle]="{ 'border-left': '6px solid ' + borderColor }"
+  appHighlight="lightblue"
+  (click)="navigateToDetails()">
+  <div class="card-header">
+    <h3>{{ course.name }}</h3>
+    <span class="code-badge">{{ course.code }}</span>
+  </div>
+
+  <div [ngSwitch]="course.gradeStatus" class="badge-row">
+    <span *ngSwitchCase="'passed'" class="status-badge status-badge--passed">Passed</span>
+    <span *ngSwitchCase="'failed'" class="status-badge status-badge--failed">Failed</span>
+    <span *ngSwitchDefault class="status-badge status-badge--pending">Pending</span>
+  </div>
+
+  <p class="credits">Credits: {{ course.credits }}</p>
+  <p class="credits">Credit Label: {{ course.credits | creditLabel }}</p>
+  <button type="button" class="enroll-btn" (click)="onEnroll(); $event.stopPropagation()">{{ isEnrolled ? 'Unenroll' : 'Enroll' }}</button>
+  <button type="button" class="enroll-btn" (click)="toggleDetails(); $event.stopPropagation()">Show Details</button>
+
+  <div *ngIf="isExpanded" class="details-panel">
+    <p><strong>Course Code:</strong> {{ course.code }}</p>
+    <p><strong>Credits:</strong> {{ course.credits }}</p>
+    <p><strong>Status:</strong> {{ course.gradeStatus }}</p>
+  </div>
+</article>

@@ -1,0 +1,18 @@
+<section class="page">
+  <h2>Student Profile</h2>
+  <p>Your academic profile and personal details will be displayed here.</p>
+
+  <div class="page-header">
+    <h3>Enrolled Courses</h3>
+  </div>
+
+  <div *ngIf="enrollmentService.getEnrolledCourses().length === 0; else enrolledList">
+    <p>No enrolled courses.</p>
+  </div>
+
+  <ng-template #enrolledList>
+    <div *ngFor="let course of enrollmentService.getEnrolledCourses()">
+      <p><strong>{{ course.name }}</strong> - {{ course.code }} | Credits: {{ course.credits }} | Status: {{ course.gradeStatus }}</p>
+    </div>
+  </ng-template>
+</section>

@@ -1,0 +1,85 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <h2>Enrollment Request</h2>
+      <p>Submit your request to enroll in your preferred course.</p>
+    </div>
+  </div>
+
+  <form #enrollForm="ngForm" (ngSubmit)="onSubmit(enrollForm)" novalidate>
+    <div class="form-group">
+      <label for="studentName">Student Name</label>
+      <input
+        id="studentName"
+        name="studentName"
+        type="text"
+        [(ngModel)]="studentName"
+        required
+        minlength="3"
+        #studentNameRef="ngModel"
+      />
+      <div class="error-message" *ngIf="studentNameRef.invalid && studentNameRef.touched">
+        <span *ngIf="studentNameRef.errors?.['required']">Name is required</span>
+        <span *ngIf="studentNameRef.errors?.['minlength']">Name must be at least 3 characters</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="studentEmail">Student Email</label>
+      <input
+        id="studentEmail"
+        name="studentEmail"
+        type="email"
+        [(ngModel)]="studentEmail"
+        required
+        email
+        #studentEmailRef="ngModel"
+      />
+      <div class="error-message" *ngIf="studentEmailRef.invalid && studentEmailRef.touched">
+        <span *ngIf="studentEmailRef.errors?.['required']">Email is required</span>
+        <span *ngIf="studentEmailRef.errors?.['email']">Enter a valid email</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="courseId">Course ID</label>
+      <input
+        id="courseId"
+        name="courseId"
+        type="number"
+        [(ngModel)]="courseId"
+        required
+        #courseIdRef="ngModel"
+      />
+      <div class="error-message" *ngIf="courseIdRef.invalid && courseIdRef.touched">
+        <span *ngIf="courseIdRef.errors?.['required']">Course ID is required</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="preferredSemester">Preferred Semester</label>
+      <select id="preferredSemester" name="preferredSemester" [(ngModel)]="preferredSemester">
+        <option value="">Select semester</option>
+        <option value="Odd">Odd</option>
+        <option value="Even">Even</option>
+      </select>
+    </div>
+
+    <div class="form-group checkbox-group">
+      <label>
+        <input name="agreeToTerms" type="checkbox" [(ngModel)]="agreeToTerms" required #agreeToTermsRef="ngModel" />
+        Agree To Terms
+      </label>
+      <div class="error-message" *ngIf="agreeToTermsRef.invalid && agreeToTermsRef.touched">
+        <span>You must accept the terms.</span>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="enrollForm.invalid">Submit</button>
+      <button type="button" (click)="resetForm(enrollForm)">Reset</button>
+    </div>
+
+    <p class="success-message" *ngIf="submitted">Enrollment request submitted successfully!</p>
+  </form>
+</section>

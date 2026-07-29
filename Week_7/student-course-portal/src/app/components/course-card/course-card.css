@@ -1,0 +1,97 @@
+.course-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f3f8ff 100%);
+  border: 1px solid #dcecff;
+  border-radius: 18px;
+  padding: 1.25rem;
+  box-shadow: 0 10px 24px rgba(15, 76, 129, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, height 0.3s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(15, 76, 129, 0.16);
+}
+
+.card--enrolled {
+  border-color: #2e7d32;
+  box-shadow: 0 12px 28px rgba(46, 125, 50, 0.18);
+}
+
+.card--full {
+  background: linear-gradient(135deg, #f8fbff 0%, #edf5ff 100%);
+}
+
+.expanded {
+  min-height: 220px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.card-header h3 {
+  margin: 0;
+  color: #0f4c81;
+  font-size: 1.05rem;
+}
+
+.code-badge {
+  background: #eaf4ff;
+  color: #0f4c81;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.badge-row {
+  margin-bottom: 0.75rem;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.status-badge--passed {
+  background: #2e7d32;
+}
+
+.status-badge--failed {
+  background: #c62828;
+}
+
+.status-badge--pending {
+  background: #6b7280;
+}
+
+.credits {
+  margin: 0 0 1rem;
+  color: #47627f;
+}
+
+.details-panel {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #dcecff;
+}
+
+.enroll-btn {
+  border: none;
+  background: linear-gradient(135deg, #1976d2, #0f4c81);
+  color: white;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}

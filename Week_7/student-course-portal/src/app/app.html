@@ -1,0 +1,9 @@
+﻿<div class="global-spinner" *ngIf="loadingService.isLoading$ | async">
+  Loading...
+</div>
+<div class="app-shell">
+  <app-header></app-header>
+  <main class="content-area">
+    <router-outlet></router-outlet>
+  </main>
+</div>

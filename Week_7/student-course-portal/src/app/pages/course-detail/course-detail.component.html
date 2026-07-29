@@ -1,0 +1,20 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <h2>Course Details</h2>
+      <p>Detailed view of the selected course.</p>
+    </div>
+  </div>
+
+  <div *ngIf="course; else notFound">
+    <h3>{{ course.name }}</h3>
+    <p><strong>Course Code:</strong> {{ course.code }}</p>
+    <p><strong>Credits:</strong> {{ course.credits }}</p>
+    <p><strong>Grade Status:</strong> {{ course.gradeStatus }}</p>
+    <p><strong>Description:</strong> This course is part of the Student Course Portal curriculum.</p>
+  </div>
+
+  <ng-template #notFound>
+    <p>Course not found.</p>
+  </ng-template>
+</section>

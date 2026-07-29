@@ -1,0 +1,16 @@
+.page {
+  padding: 2rem;
+  background: linear-gradient(135deg, #ffffff, #f3f8ff);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(15, 76, 129, 0.1);
+}
+
+.page h2 {
+  color: #0f4c81;
+  margin-top: 0;
+}
+
+.page p {
+  color: #47627f;
+  line-height: 1.7;
+}

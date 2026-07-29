@@ -1,0 +1,77 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <h2>Reactive Enrollment</h2>
+      <p>Submit your enrollment request using reactive forms.</p>
+    </div>
+  </div>
+
+  <form [formGroup]="enrollForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="form-group">
+      <label for="studentName">Student Name</label>
+      <input id="studentName" formControlName="studentName" type="text" />
+      <div class="error-message" *ngIf="enrollForm.get('studentName')?.invalid && enrollForm.get('studentName')?.touched">
+        <span *ngIf="enrollForm.get('studentName')?.errors?.['required']">Name is required</span>
+        <span *ngIf="enrollForm.get('studentName')?.errors?.['minlength']">Name must be at least 3 characters</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="studentEmail">Student Email</label>
+      <input id="studentEmail" formControlName="studentEmail" type="email" />
+      <div class="error-message" *ngIf="enrollForm.get('studentEmail')?.invalid && enrollForm.get('studentEmail')?.touched">
+        <span *ngIf="enrollForm.get('studentEmail')?.errors?.['required']">Email is required</span>
+        <span *ngIf="enrollForm.get('studentEmail')?.errors?.['email']">Invalid email</span>
+        <span *ngIf="enrollForm.get('studentEmail')?.errors?.['emailTaken']">Email already exists.</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="courseId">Course ID</label>
+      <input id="courseId" formControlName="courseId" type="text" />
+      <div class="error-message" *ngIf="enrollForm.get('courseId')?.invalid && enrollForm.get('courseId')?.touched">
+        <span *ngIf="enrollForm.get('courseId')?.errors?.['required']">Course ID is required</span>
+        <span *ngIf="enrollForm.get('courseId')?.errors?.['noCourseCode']">Course code starting with XX is not allowed.</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="preferredSemester">Preferred Semester</label>
+      <select id="preferredSemester" formControlName="preferredSemester">
+        <option value="Odd">Odd</option>
+        <option value="Even">Even</option>
+      </select>
+    </div>
+
+    <div class="form-group checkbox-group">
+      <label>
+        <input type="checkbox" formControlName="agreeToTerms" />
+        Agree To Terms
+      </label>
+      <div class="error-message" *ngIf="enrollForm.get('agreeToTerms')?.invalid && enrollForm.get('agreeToTerms')?.touched">
+        <span>Must accept terms</span>
+      </div>
+    </div>
+
+    <div class="form-group" formArrayName="additionalCourses">
+      <div *ngFor="let course of additionalCourses.controls; let i = index">
+        <label>Additional Course {{ i + 1 }}</label>
+        <div class="course-row">
+          <input [formControlName]="i" type="text" />
+          <button type="button" (click)="removeCourse(i)">Remove</button>
+        </div>
+        <div class="error-message" *ngIf="course.invalid && course.touched">
+          <span>Required</span>
+        </div>
+      </div>
+      <button type="button" (click)="addCourse()">Add Another Course</button>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="enrollForm.invalid">Submit</button>
+      <button type="button" (click)="resetForm()">Reset</button>
+    </div>
+
+    <p class="success-message" *ngIf="submitted">Enrollment request submitted successfully!</p>
+  </form>
+</section>

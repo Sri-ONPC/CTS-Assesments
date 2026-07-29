@@ -1,0 +1,19 @@
+{
+  "courses": [
+    { "id": 1, "name": "Java Programming", "code": "CS101", "credits": 3, "gradeStatus": "passed" },
+    { "id": 2, "name": "Angular Basics", "code": "FRONT202", "credits": 4, "gradeStatus": "pending" },
+    { "id": 3, "name": "Spring Boot", "code": "BACK301", "credits": 4, "gradeStatus": "failed" },
+    { "id": 4, "name": "Database Systems", "code": "DB210", "credits": 3, "gradeStatus": "passed" },
+    { "id": 5, "name": "Cloud Computing", "code": "CLOUD401", "credits": 3, "gradeStatus": "pending" }
+  ],
+  "students": [
+    { "id": 1, "name": "Aisha Khan", "email": "aisha.khan@example.com" },
+    { "id": 2, "name": "Leo Martinez", "email": "leo.martinez@example.com" },
+    { "id": 3, "name": "Nina Patel", "email": "nina.patel@example.com" }
+  ],
+  "enrollments": [
+    { "id": 1, "studentId": 1, "courseId": 1 },
+    { "id": 2, "studentId": 2, "courseId": 2 },
+    { "id": 3, "studentId": 3, "courseId": 3 }
+  ]
+}

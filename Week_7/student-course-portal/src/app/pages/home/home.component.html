@@ -1,0 +1,51 @@
+<section class="home-page">
+  <div class="hero-card">
+    <div class="hero-text">
+      <p class="eyebrow">Welcome back</p>
+      <h1>{{ portalName }}</h1>
+      <p class="description">
+        Discover your courses, track your progress, and stay on top of your academic goals in one beautiful dashboard.
+      </p>
+
+      <!-- Property Binding: [disabled] binds the button state to isPortalActive. -->
+      <button class="cta-btn" [disabled]="!isPortalActive" (click)="onEnrollClick()">
+        Enroll Now
+      </button>
+
+      <!-- Event Binding: handle button clicks. -->
+      <p class="message" *ngIf="message">{{ message }}</p>
+    </div>
+  </div>
+
+  <div class="search-panel">
+    <!-- Two-way Binding: [(ngModel)] syncs the input value with searchTerm. Property Binding uses [ ] and Two-way Binding uses [( )]. -->
+    <label for="searchBox">Search courses</label>
+    <input id="searchBox" type="text" [(ngModel)]="searchTerm" placeholder="Type a course name" />
+    <p>Searching for: {{ searchTerm }}</p>
+
+    <div *ngIf="searchTerm && filteredCourses.length === 0">
+      <p>No courses found.</p>
+    </div>
+
+    <div *ngIf="filteredCourses.length > 0">
+      <app-course-card *ngFor="let course of filteredCourses" [course]="course"></app-course-card>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <app-course-summary-widget></app-course-summary-widget>
+    <app-notification></app-notification>
+    <div class="stat-card">
+      <h3>Courses Available</h3>
+      <p>{{ courses.length }}</p>
+    </div>
+    <div class="stat-card">
+      <h3>Enrolled Courses</h3>
+      <p>3</p>
+    </div>
+    <div class="stat-card">
+      <h3>Current GPA</h3>
+      <p>3.8</p>
+    </div>
+  </div>
+</section>

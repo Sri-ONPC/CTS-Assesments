@@ -1,0 +1,65 @@
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+label {
+  font-weight: 600;
+  color: #0f4c81;
+}
+
+input,
+select,
+button {
+  border-radius: 8px;
+  border: 1px solid #dcecff;
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+}
+
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched {
+  border-color: #d32f2f;
+}
+
+input.ng-valid.ng-touched,
+select.ng-valid.ng-touched {
+  border-color: #2e7d32;
+}
+
+.error-message {
+  color: #d32f2f;
+  font-size: 0.9rem;
+}
+
+.success-message {
+  margin-top: 1rem;
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.course-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+button {
+  cursor: pointer;
+  background: linear-gradient(135deg, #1976d2, #0f4c81);
+  color: white;
+  border: none;
+}
+
+button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
